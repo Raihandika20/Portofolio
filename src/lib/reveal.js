@@ -68,3 +68,76 @@ export function revealList(node, { y = 40, stagger = 0.15, duration = 0.7, repla
     }
   };
 }
+
+/**
+ * Efek mengetik: teks muncul huruf demi huruf dengan kursor berkedip.
+ * Tata letak tidak bergeser karena huruf hanya disembunyikan, bukan dihapus.
+ * Pemakaian: <h2 use:typewriter>{nama}</h2> atau <h2 use:typewriter={{ speed: 0.05, delay: 0.5 }}>
+ */
+export function typewriter(node, { speed = 0.07, delay = 0.5 } = {}) {
+  if (reduceMotion()) return {};
+
+  const text = node.textContent;
+  if (!text.trim()) return {};
+
+  node.setAttribute('aria-label', text);
+  node.textContent = '';
+
+  // pecah jadi huruf; spasi tetap berupa spasi biasa supaya baris bisa putus normal
+  const letters = [];
+  for (const ch of text) {
+    if (ch === ' ') {
+      node.append(' ');
+    } else {
+      const s = document.createElement('span');
+      s.textContent = ch;
+      s.setAttribute('aria-hidden', 'true');
+      s.style.opacity = '0';
+      node.append(s);
+      letters.push(s);
+    }
+  }
+
+  // kursor
+  const caret = document.createElement('span');
+  caret.setAttribute('aria-hidden', 'true');
+  caret.style.cssText = 'display:inline-block;width:0;height:1em;position:relative;vertical-align:text-bottom;';
+  const bar = document.createElement('span');
+  bar.style.cssText = 'position:absolute;left:2px;top:.08em;bottom:.08em;width:2px;background:currentColor;';
+  caret.append(bar);
+  node.insertBefore(caret, letters[0] ?? null);
+
+  const blink = gsap.to(bar, { opacity: 0, duration: 0.45, repeat: -1, yoyo: true, ease: 'steps(1)' });
+
+  const state = { i: 0 };
+  let shown = 0;
+  const tween = gsap.to(state, {
+    i: letters.length,
+    duration: letters.length * speed,
+    delay,
+    ease: 'none',
+    scrollTrigger: { trigger: node, start: 'top 92%', once: true },
+    onUpdate() {
+      const n = Math.round(state.i);
+      while (shown < n) letters[shown++].style.opacity = '1';
+      // pindahkan kursor ke posisi ketikan terakhir
+      if (n < letters.length) letters[n].before(caret);
+      else node.append(caret);
+    },
+    onComplete() {
+      // kursor berkedip sebentar lalu hilang
+      gsap.delayedCall(2.5, () => {
+        blink.kill();
+        caret.remove();
+      });
+    }
+  });
+
+  return {
+    destroy() {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+      blink.kill();
+    }
+  };
+}
