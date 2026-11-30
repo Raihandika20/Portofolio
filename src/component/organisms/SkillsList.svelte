@@ -1,13 +1,13 @@
 <script>
-  import { reveal } from '../../lib/reveal.js';
+  import { reveal, revealList } from '../../lib/reveal.js';
   export let skills = [];
 
   const key = (s) => s.trim().toLowerCase();
 </script>
 
-<section id="skills" class="skills" aria-label="Keahlian" use:reveal>
-  <h3>Keahlian</h3>
-  <ul>
+<section id="skills" class="skills" aria-label="Keahlian">
+  <h3 use:reveal>Keahlian</h3>
+  <ul use:revealList={{ y: 24, scale: 0.85, stagger: 0.12, duration: 0.5 }}>
     {#each skills as s}
       <li>
         {#if key(s) === 'figma'}

@@ -46,11 +46,12 @@ export function reveal(node, { x = 0, y = 40, delay = 0, duration = 0.7, replay 
  * Pemakaian: <ul use:revealList> atau <ul use:revealList={{ stagger: 0.2, replay: false }}>
  * replay (default true): hilang lagi saat di-scroll ke atas, muncul lagi saat di-scroll ke bawah
  */
-export function revealList(node, { y = 40, stagger = 0.15, duration = 0.7, replay = true } = {}) {
+export function revealList(node, { y = 40, stagger = 0.15, duration = 0.7, replay = true, scale = 1 } = {}) {
   if (reduceMotion()) return {};
 
   const tween = gsap.from(node.children, {
     y,
+    scale,
     opacity: 0,
     duration,
     stagger,
