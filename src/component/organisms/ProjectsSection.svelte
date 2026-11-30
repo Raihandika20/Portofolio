@@ -1,4 +1,5 @@
 <script>
+  import { revealList } from '../../lib/reveal.js';
   import SectionTitle from '../molecules/SectionTittle.svelte';
   import DesignSection from './DesignSection.svelte';
   import SkillsList from './SkillsList.svelte';
@@ -15,7 +16,7 @@
   <div class="panel">
     <p class="by">karya by {owner}</p>
     <h3 class="exp-title">work experience</h3>
-    <ul class="experience">
+    <ul class="experience" use:revealList>
       {#each projects as p}
         <li class="exp-card" class:no-img={!p.img}>
           <div class="exp-text">

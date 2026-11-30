@@ -1,4 +1,5 @@
 <script>
+  import { reveal, revealList } from '../../lib/reveal.js';
   import { createEventDispatcher } from 'svelte';
 
   export let gallery = [];
@@ -6,12 +7,12 @@
 </script>
 
 <section id="design" class="design" aria-label="Web and UI Design">
-  <div class="head">
+  <div class="head" use:reveal>
     <h3>Web <em>and</em> UI Design</h3>
     <p>- Dibuat dengan Figma -</p>
   </div>
 
-  <ul class="list">
+  <ul class="list" use:revealList>
     {#each gallery as g}
       <li class="card" class:no-img={!g.img}>
         <div class="text">

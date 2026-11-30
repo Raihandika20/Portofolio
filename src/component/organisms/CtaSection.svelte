@@ -1,4 +1,5 @@
 <script>
+    import { reveal } from '../../lib/reveal.js';
     let { me, initials } = $props();
 </script>
 
@@ -6,12 +7,12 @@
     <div class="cta-card">
         <div class="photo">
             {#if me.photo}
-                <img src={me.photo} alt="Foto {me.name}" />
+                <img src={me.photo} alt="Foto {me.name}" use:reveal={{ y: 80, duration: 0.9 }} />
             {:else}
                 <span aria-hidden="true">{initials}</span>
             {/if}
         </div>
-        <div class="copy">
+        <div class="copy" use:reveal={{ x: 40, y: 0, delay: 0.15 }}>
             <h2>Tertarik bekerja sama?</h2>
             <p>Ceritakan idemu, aku siap bantu mewujudkannya.</p>
             <div class="actions">

@@ -1,10 +1,11 @@
 <script>
+  import { reveal } from '../../lib/reveal.js';
   export let skills = [];
 
   const key = (s) => s.trim().toLowerCase();
 </script>
 
-<section id="skills" class="skills" aria-label="Keahlian">
+<section id="skills" class="skills" aria-label="Keahlian" use:reveal>
   <h3>Keahlian</h3>
   <ul>
     {#each skills as s}

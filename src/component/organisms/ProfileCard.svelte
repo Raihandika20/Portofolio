@@ -1,4 +1,5 @@
 <script>
+  import { reveal } from '../../lib/reveal.js';
   export let me;
   export let initials;
   export let projectCount = 0;
@@ -12,7 +13,7 @@
   ].filter(Boolean);
 </script>
 
-<article class="profile" aria-label="Kartu profil">
+<article class="profile" aria-label="Kartu profil" use:reveal={{ x: -40, y: 0, duration: 0.9 }}>
   <div class="avatar">{#if me.avatar}<img src={me.avatar} alt="" />{:else}{initials}{/if}</div>
   <h2>{me.name}</h2>
   <p class="muted">{me.tagline}</p>
