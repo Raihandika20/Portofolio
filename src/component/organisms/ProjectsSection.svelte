@@ -12,7 +12,7 @@
 
 <div class="side">
   <div use:reveal={{ x: 40, y: 0, introDelay: 0.6 }}>
-    <SectionTitle id="project" title="Web Projects" badge="Siswa SMK" />
+    <SectionTitle id="project" title="Web Projects"  />
   </div>
 
   <div class="panel" use:reveal={{ y: 50, duration: 0.8, introDelay: 0.8 }}>
