@@ -30,9 +30,9 @@
   // Desain Web & UI: title, desc, tech, img. Kosongkan img = tanpa gambar
   const gallery = [
     { label: 'Desain 1', title: 'Website Anyaman Tarnyaman Jaya', desc: 'Landing page usaha kerajinan anyaman mansiang: hero, tentang, produk, testimoni, galeri, dan kontak.', tech: 'Figma · Web Design', img: 'desain1.webp' },
-    { label: 'Desain 2', title: 'Halaman Produk Anyaman', desc: 'Katalog 14 produk dalam grid rapi, lengkap dengan harga dan tombol beli.', tech: 'Figma · UI Design', img: 'desain2.webp' },
-    { label: 'Desain 3', title: 'Halaman Tentang, Visi & Misi', desc: 'Profil usaha, visi misi, produk unggulan, dan keunggulan produk dengan layout yang mudah dibaca.', tech: 'Figma · Web Design', img: 'desain3.webp' },
-    { label: 'Desain 4', title: 'Website SMKN 2 Guguak', desc: 'Desain beranda sekolah: info singkat, pintasan login, jadwal sholat, berita terbaru, dan pengumuman.', tech: 'Figma · Web Design', img: 'desain4.webp' },
+    // { label: 'Desain 2', title: 'Halaman Produk Anyaman', desc: 'Katalog 14 produk dalam grid rapi, lengkap dengan harga dan tombol beli.', tech: 'Figma · UI Design', img: 'desain2.webp' },
+    // { label: 'Desain 3', title: 'Halaman Tentang, Visi & Misi', desc: 'Profil usaha, visi misi, produk unggulan, dan keunggulan produk dengan layout yang mudah dibaca.', tech: 'Figma · Web Design', img: 'desain3.webp' },
+    // { label: 'Desain 4', title: 'Website SMKN 2 Guguak', desc: 'Desain beranda sekolah: info singkat, pintasan login, jadwal sholat, berita terbaru, dan pengumuman.', tech: 'Figma · Web Design', img: 'desain4.webp' },
     { label: 'Desain 5', title: 'Website Caffeine Corner Caffe', desc: 'Landing page kafe dengan tema gelap hangat, menampilkan menu andalan dan informasi kontak.', tech: 'Figma · Web Design', img: 'desain5.webp' }
   ];
 
