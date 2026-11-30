@@ -13,14 +13,14 @@
     bio: 'Suka membuat website dan belajar bagaimana server berjalan. Sedang PKL di perusahaan Maxcloud.',
     email: 'muhammadraihandika5@gmail.com',
     instagram: '_han.0820',
-    photo: 'foto.png', // FOTO 1
-    avatar: 'avatar.jpeg', // FOTO 2
+    photo: 'foto.webp', // FOTO 1
+    avatar: 'avatar.webp', // FOTO 2
     // whatsapp: '62812xxxxxxx', // opsional: isi nomor (format 62...) supaya ikon WhatsApp muncul
   };
 
   const projects = [
     // FOTO 3, 4, 5: screenshot proyek, contoh img: 'proyek1.jpg'. Kosong = tanpa gambar
-    { title: 'Inventaris ATK Sekolah', desc: 'Aplikasi untuk mencatat in/out atk sekolah .', tech: 'Php · Laravel', img: 'project1.png' },
+    { title: 'Inventaris ATK Sekolah', desc: 'Aplikasi untuk mencatat in/out atk sekolah .', tech: 'Php · Laravel', img: 'project1.webp' },
     // { title: 'Nama Proyek 2', desc: 'Website yang kamu deploy sendiri.', tech: 'Svelte', img: '' },
     // { title: 'Nama Proyek 3', desc: 'Proyek sekolah atau latihan pribadi.', tech: 'PHP · MySQL', img: '' }
   ];
@@ -29,11 +29,11 @@
 
   // Desain Web & UI: title, desc, tech, img. Kosongkan img = tanpa gambar
   const gallery = [
-    { label: 'Desain 1', title: 'Website Anyaman Tarnyaman Jaya', desc: 'Landing page usaha kerajinan anyaman mansiang: hero, tentang, produk, testimoni, galeri, dan kontak.', tech: 'Figma · Web Design', img: 'desain1.png' },
-    // { label: 'Desain 2', title: 'Halaman Produk Anyaman', desc: 'Katalog 14 produk dalam grid rapi, lengkap dengan harga dan tombol beli.', tech: 'Figma · UI Design', img: 'desain2.png' },
-    // { label: 'Desain 3', title: 'Halaman Tentang, Visi & Misi', desc: 'Profil usaha, visi misi, produk unggulan, dan keunggulan produk dengan layout yang mudah dibaca.', tech: 'Figma · Web Design', img: 'desain3.png' },
-    // { label: 'Desain 4', title: 'Website SMKN 2 Guguak', desc: 'Desain beranda sekolah: info singkat, pintasan login, jadwal sholat, berita terbaru, dan pengumuman.', tech: 'Figma · Web Design', img: 'desain4.png' },
-    { label: 'Desain 5', title: 'Website Caffeine Corner Caffe', desc: 'Landing page kafe dengan tema gelap hangat, menampilkan menu andalan dan informasi kontak.', tech: 'Figma · Web Design', img: 'desain5.png' }
+    { label: 'Desain 1', title: 'Website Anyaman Tarnyaman Jaya', desc: 'Landing page usaha kerajinan anyaman mansiang: hero, tentang, produk, testimoni, galeri, dan kontak.', tech: 'Figma · Web Design', img: 'desain1.webp' },
+    { label: 'Desain 2', title: 'Halaman Produk Anyaman', desc: 'Katalog 14 produk dalam grid rapi, lengkap dengan harga dan tombol beli.', tech: 'Figma · UI Design', img: 'desain2.webp' },
+    { label: 'Desain 3', title: 'Halaman Tentang, Visi & Misi', desc: 'Profil usaha, visi misi, produk unggulan, dan keunggulan produk dengan layout yang mudah dibaca.', tech: 'Figma · Web Design', img: 'desain3.webp' },
+    { label: 'Desain 4', title: 'Website SMKN 2 Guguak', desc: 'Desain beranda sekolah: info singkat, pintasan login, jadwal sholat, berita terbaru, dan pengumuman.', tech: 'Figma · Web Design', img: 'desain4.webp' },
+    { label: 'Desain 5', title: 'Website Caffeine Corner Caffe', desc: 'Landing page kafe dengan tema gelap hangat, menampilkan menu andalan dan informasi kontak.', tech: 'Figma · Web Design', img: 'desain5.webp' }
   ];
 
   const nav = [
