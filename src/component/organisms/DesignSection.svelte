@@ -6,9 +6,9 @@
   const dispatch = createEventDispatcher();
 </script>
 
-<section id="design" class="design" aria-label="Web and UI Design">
+<section id="design" class="design" aria-label="Web and Project">
   <div class="head" use:reveal>
-    <h3>Web <em>and</em> UI Design</h3>
+    <h3>Web <em>and</em> Project</h3>
     <p>- Dibuat dengan Figma -</p>
   </div>
 
