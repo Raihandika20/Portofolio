@@ -12,12 +12,57 @@ if (typeof window !== 'undefined') {
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }
 
+// true selama beberapa detik pertama setelah halaman dibuka (fase "intro")
+const isIntro = () => typeof performance !== 'undefined' && performance.now() < 3000;
+
+/**
+ * Menghubungkan animasi dengan posisi scroll.
+ * - delay      : jeda setiap kali animasi diputar
+ * - introDelay : jeda tambahan HANYA untuk elemen yang sudah terlihat saat halaman baru dibuka
+ *                (dipakai untuk urutan intro: profil dulu, lalu project). Setelah itu tidak berlaku.
+ * - replay     : true = hilang lagi saat di-scroll ke atas, muncul lagi saat di-scroll ke bawah
+ */
+function bind(node, tween, { replay, delay, introDelay }) {
+  let call = null;
+  let pendingIntro = introDelay;
+  let done = false;
+
+  const st = ScrollTrigger.create({
+    trigger: node,
+    start: 'top 88%',
+    onEnter() {
+      if (!replay && done) return;
+      done = true;
+      call?.kill();
+      const wait = delay + (pendingIntro > 0 && isIntro() ? pendingIntro : 0);
+      pendingIntro = 0;
+      if (wait > 0) call = gsap.delayedCall(wait, () => tween.play());
+      else tween.play();
+    },
+    onLeaveBack() {
+      if (!replay) return;
+      call?.kill();
+      tween.reverse();
+    }
+  });
+
+  return {
+    destroy() {
+      call?.kill();
+      st.kill();
+      tween.kill();
+    }
+  };
+}
+
 /**
  * Muncul (fade + geser) saat elemen masuk layar.
- * Pemakaian: <div use:reveal> atau <div use:reveal={{ y: 60, x: 0, delay: 0.2 }}>
- * replay: true = hilang lagi saat di-scroll ke atas, muncul lagi saat di-scroll ke bawah
+ * Pemakaian: <div use:reveal> atau <div use:reveal={{ y: 60, x: 0, delay: 0.2, introDelay: 0.8 }}>
  */
-export function reveal(node, { x = 0, y = 40, delay = 0, duration = 0.7, replay = false } = {}) {
+export function reveal(
+  node,
+  { x = 0, y = 40, delay = 0, introDelay = 0, duration = 0.7, replay = false } = {}
+) {
   if (reduceMotion()) return {};
 
   const tween = gsap.from(node, {
@@ -25,28 +70,23 @@ export function reveal(node, { x = 0, y = 40, delay = 0, duration = 0.7, replay 
     y,
     opacity: 0,
     duration,
-    delay,
     ease: 'power2.out',
-    ...(replay ? {} : { clearProps: 'transform,opacity' }), // bersihkan sisa style (hanya kalau tidak replay)
-    scrollTrigger: replay
-      ? { trigger: node, start: 'top 88%', toggleActions: 'play none none reverse' }
-      : { trigger: node, start: 'top 88%', once: true }
+    paused: true,
+    ...(replay ? {} : { clearProps: 'transform,opacity' }) // bersihkan sisa style (hanya kalau tidak replay)
   });
 
-  return {
-    destroy() {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    }
-  };
+  return bind(node, tween, { replay, delay, introDelay });
 }
 
 /**
  * Anak-anak langsung dari elemen muncul bergantian (stagger).
- * Pemakaian: <ul use:revealList> atau <ul use:revealList={{ stagger: 0.2, replay: false }}>
+ * Pemakaian: <ul use:revealList> atau <ul use:revealList={{ stagger: 0.2, replay: false, introDelay: 1.6 }}>
  * replay (default true): hilang lagi saat di-scroll ke atas, muncul lagi saat di-scroll ke bawah
  */
-export function revealList(node, { y = 40, stagger = 0.15, duration = 0.7, replay = true, scale = 1 } = {}) {
+export function revealList(
+  node,
+  { y = 40, stagger = 0.15, duration = 0.7, replay = true, scale = 1, delay = 0, introDelay = 0 } = {}
+) {
   if (reduceMotion()) return {};
 
   const tween = gsap.from(node.children, {
@@ -56,18 +96,11 @@ export function revealList(node, { y = 40, stagger = 0.15, duration = 0.7, repla
     duration,
     stagger,
     ease: 'power2.out',
-    ...(replay ? {} : { clearProps: 'transform,opacity' }),
-    scrollTrigger: replay
-      ? { trigger: node, start: 'top 88%', toggleActions: 'play none none reverse' }
-      : { trigger: node, start: 'top 88%', once: true }
+    paused: true,
+    ...(replay ? {} : { clearProps: 'transform,opacity' })
   });
 
-  return {
-    destroy() {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    }
-  };
+  return bind(node, tween, { replay, delay, introDelay });
 }
 
 /**

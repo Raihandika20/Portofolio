@@ -1,5 +1,5 @@
 <script>
-  import { revealList } from '../../lib/reveal.js';
+  import { reveal, revealList } from '../../lib/reveal.js';
   import SectionTitle from '../molecules/SectionTittle.svelte';
   import DesignSection from './DesignSection.svelte';
   import SkillsList from './SkillsList.svelte';
@@ -11,12 +11,14 @@
 </script>
 
 <div class="side">
-  <SectionTitle id="project" title="Web Projects" badge="Siswa SMK" />
+  <div use:reveal={{ x: 40, y: 0, introDelay: 0.6 }}>
+    <SectionTitle id="project" title="Web Projects" badge="Siswa SMK" />
+  </div>
 
-  <div class="panel">
-    <p class="by">karya by {owner}</p>
-    <h3 class="exp-title">work experience</h3>
-    <ul class="experience" use:revealList>
+  <div class="panel" use:reveal={{ y: 50, duration: 0.8, introDelay: 0.8 }}>
+    <p class="by" use:reveal={{ y: 20, introDelay: 1.2 }}>karya by {owner}</p>
+    <h3 class="exp-title" use:reveal={{ y: 20, introDelay: 1.4 }}>work experience</h3>
+    <ul class="experience" use:revealList={{ introDelay: 1.6 }}>
       {#each projects as p}
         <li class="exp-card" class:no-img={!p.img}>
           <div class="exp-text">
